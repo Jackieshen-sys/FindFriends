@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node src/index.js --multi 10)",
+      "Bash(node src/index.js --session 3 --points 100000 --share 100)",
+      "Bash(node src/index.js --session 5 --points 50000 --share 1000)",
+      "Bash(node src/index.js --session 10 --points 50000 --share 200)",
+      "Bash(node -e ' *)"
+    ]
+  }
+}
