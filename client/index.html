@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>找朋友 - 五人制扑克</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 游戏牌桌 -->
+    <div id="game-container">
+      <!-- 上方玩家区域 (左: P4, 右: P3) -->
+      <div id="top-row">
+        <div id="player-top-left" class="player-position">
+          <div class="player-info">
+            <span class="player-name" id="name-3">P4</span>
+            <span class="player-camp" id="camp-3"></span>
+            <span class="player-bid" id="bid-3"></span>
+            <span class="player-card-count" id="count-3">0张</span>
+          </div>
+          <div class="player-score" id="score-3"></div>
+          <div class="player-cards" id="cards-3"></div>
+        </div>
+        <div id="player-top-right" class="player-position">
+          <div class="player-info">
+            <span class="player-name" id="name-2">P3</span>
+            <span class="player-camp" id="camp-2"></span>
+            <span class="player-bid" id="bid-2"></span>
+            <span class="player-card-count" id="count-2">0张</span>
+          </div>
+          <div class="player-score" id="score-2"></div>
+          <div class="player-cards" id="cards-2"></div>
+        </div>
+      </div>
+
+      <!-- 中间行 -->
+      <div id="middle-row">
+        <!-- 左方玩家 (P5) -->
+        <div id="player-left" class="player-position">
+          <div class="player-info">
+            <span class="player-name" id="name-4">P5</span>
+            <span class="player-camp" id="camp-4"></span>
+            <span class="player-bid" id="bid-4"></span>
+            <span class="player-card-count" id="count-4">0张</span>
+          </div>
+          <div class="player-score" id="score-4"></div>
+          <div class="player-cards" id="cards-4"></div>
+        </div>
+
+        <!-- 中央出牌区 -->
+        <div id="play-area">
+          <div id="play-area-inner">
+            <div class="play-slot" id="play-slot-0"></div>
+            <div class="play-slot" id="play-slot-1"></div>
+            <div class="play-slot" id="play-slot-2"></div>
+            <div class="play-slot" id="play-slot-3"></div>
+            <div class="play-slot" id="play-slot-4"></div>
+          </div>
+          <div id="message-area"></div>
+        </div>
+
+        <!-- 右方玩家 (P2) -->
+        <div id="player-right" class="player-position">
+          <div class="player-info">
+            <span class="player-name" id="name-1">P2</span>
+            <span class="player-camp" id="camp-1"></span>
+            <span class="player-bid" id="bid-1"></span>
+            <span class="player-card-count" id="count-1">0张</span>
+          </div>
+          <div class="player-score" id="score-1"></div>
+          <div class="player-cards" id="cards-1"></div>
+        </div>
+      </div>
+
+      <!-- 人类玩家手牌区 -->
+      <div id="human-area">
+        <div class="player-info" id="human-info">
+          <span class="player-name" id="name-0">你</span>
+          <span class="player-camp" id="camp-0"></span>
+          <span class="player-bid" id="bid-0"></span>
+          <span class="player-card-count" id="count-0">0张</span>
+        </div>
+        <div class="player-score" id="score-0"></div>
+        <div id="human-hand"></div>
+        <!-- 叫牌面板 -->
+        <div id="bidding-panel" class="hidden">
+          <div id="bidding-current">当前叫主：—</div>
+          <div id="bidding-options"></div>
+        </div>
+        <div id="action-bar">
+          <button id="btn-play" class="action-btn" disabled>出牌</button>
+          <button id="btn-pass" class="action-btn" disabled>不出</button>
+          <button id="btn-hint" class="action-btn" disabled>提示</button>
+        </div>
+      </div>
+
+      <!-- 底栏 -->
+      <div id="score-bar">
+        <div class="score-item" id="score-catcher">闲家: 0分</div>
+        <div class="score-item" id="score-dealer">庄家: 0分</div>
+        <div class="score-item" id="score-trump">主: —</div>
+        <div class="score-item" id="score-trick">第 0/20 手</div>
+        <div class="score-item" id="score-mode">模式: —</div>
+      </div>
+    </div>
+
+    <!-- 遮罩弹窗 -->
+    <div id="modal-overlay" class="hidden">
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- 游戏脚本 -->
+  <script src="js/game-core.js"></script>
+  <script src="js/UI.js"></script>
+  <script src="js/GameManager.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
